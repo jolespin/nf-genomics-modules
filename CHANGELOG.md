@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 * `autocycler`
+  * Added `max_input_contigs` input parameter (default: 25) passed to `autocycler compress --max-input-contigs`
+  * Fixed test files to include all process inputs (`genome_size`, `n_concurrent_tasks`, `max_input_contigs`)
 * `dnaapler_all`
 * `nf_utils`
 

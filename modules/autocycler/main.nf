@@ -18,6 +18,7 @@ process AUTOCYCLER {
     val min_depth_rel               // default: 0.1
     val min_contig_length           // default: 1000
     val n_concurrent_tasks          // "auto" or integer; max parallel assembly jobs within this process
+    val max_input_contigs           // default: 25
 
     output:
     tuple val(meta), path("*.assembly.fa.gz")         , emit: fasta
@@ -162,7 +163,7 @@ process AUTOCYCLER {
     rm -f subsampled_reads/*.fastq
 
     # Step 5: Compress
-    autocycler compress -i assemblies -a autocycler_out -t \$threads 2>> ${prefix}.autocycler.log
+    autocycler compress -i assemblies -a autocycler_out -t \$threads --max-input-contigs ${max_input_contigs} 2>> ${prefix}.autocycler.log
 
     # Step 6: Cluster
     autocycler cluster -a autocycler_out 2>> ${prefix}.autocycler.log
