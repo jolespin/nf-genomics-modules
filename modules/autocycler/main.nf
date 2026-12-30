@@ -166,7 +166,7 @@ process AUTOCYCLER {
     autocycler compress -i assemblies -a autocycler_out -t \$threads --max_contigs ${max_input_contigs} 2>> ${prefix}.autocycler.log
 
     # Step 6: Cluster
-    autocycler cluster -a autocycler_out 2>> ${prefix}.autocycler.log
+    autocycler cluster -a autocycler_out --max_contigs ${max_input_contigs} 2>> ${prefix}.autocycler.log
 
     # Steps 7-8: Trim and resolve per QC-pass cluster
     for c in autocycler_out/clustering/qc_pass/cluster_*; do
