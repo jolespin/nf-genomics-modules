@@ -3,7 +3,7 @@
 ## 2026-12-29
 
 ### Added
-- New `max_input_contigs` input parameter (default: 25): controls the `--max-input-contigs` flag passed to `autocycler compress`.
+- New `max_input_contigs` input parameter (default: 25): controls the `--max_contigs` flag passed to `autocycler compress`.
 - Fixed test files (`test.nf`, `nextflow.config`) to include all process inputs (`genome_size`, `n_concurrent_tasks`, `max_input_contigs`).
 
 ## 2026-10-09

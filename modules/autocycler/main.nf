@@ -163,7 +163,7 @@ process AUTOCYCLER {
     rm -f subsampled_reads/*.fastq
 
     # Step 5: Compress
-    autocycler compress -i assemblies -a autocycler_out -t \$threads --max-input-contigs ${max_input_contigs} 2>> ${prefix}.autocycler.log
+    autocycler compress -i assemblies -a autocycler_out -t \$threads --max_contigs ${max_input_contigs} 2>> ${prefix}.autocycler.log
 
     # Step 6: Cluster
     autocycler cluster -a autocycler_out 2>> ${prefix}.autocycler.log
